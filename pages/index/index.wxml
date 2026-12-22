@@ -1,0 +1,36 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-title">🐍 {{title}}</view>
+    <view class="hero-sub">4 个课时 · 边学边练 · 在线判分</view>
+  </view>
+
+  <view class="progress-card">
+    <view class="progress-top">
+      <text class="progress-label">学习进度</text>
+      <text class="progress-num">已完成 {{doneCount}} / {{total}} 课</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{percent}}%;"></view>
+    </view>
+  </view>
+
+  <view
+    class="lesson-card"
+    wx:for="{{lessons}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="openLesson"
+  >
+    <view class="num {{item.done ? 'num-done' : ''}}">{{item.id}}</view>
+    <view class="lesson-info">
+      <view class="lesson-title">
+        {{item.title}}
+        <text wx:if="{{item.done}}" class="done-mark">✓ 已完成</text>
+      </view>
+      <view class="lesson-desc">{{item.desc}}</view>
+    </view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="reset" bindtap="resetProgress">重置学习进度</view>
+</view>

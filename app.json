@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/lesson/lesson"
+  ],
+  "window": {
+    "navigationBarTitleText": "Python 入门小课堂",
+    "navigationBarBackgroundColor": "#1e293b",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef2f6",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
