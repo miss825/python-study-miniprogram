@@ -2,8 +2,14 @@
   "description": "Python 入门小课堂 · 微信小程序版",
   "packOptions": {
     "ignore": [
-      { "type": "file", "value": "README.md" },
-      { "type": "file", "value": "LICENSE" }
+      {
+        "value": "README.md",
+        "type": "file"
+      },
+      {
+        "value": "LICENSE",
+        "type": "file"
+      }
     ],
     "include": []
   },
@@ -40,11 +46,20 @@
     "packNpmRelationList": [],
     "minifyWXSS": true,
     "minifyWXML": true,
-    "useStaticServer": true
+    "useStaticServer": true,
+    "compileWorklet": false,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "compileType": "miniprogram",
   "libVersion": "3.4.0",
-  "appid": "touristappid",
+  "appid": "wx53b00547524f3e16",
   "projectname": "python-study-miniprogram",
-  "condition": {}
+  "condition": {},
+  "simulatorPluginLibVersion": {},
+  "editorSetting": {}
 }

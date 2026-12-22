@@ -8,7 +8,7 @@
 
 - 📖 4 个入门课时：变量与数据类型 / 条件判断与循环 / 列表与字典 / 函数（内容与网页版一致）
 - ✅ 选择题自动判分：点选项立刻知道对错，并给出解析
-- 💻 在线写代码自动判分：用 Skulpt 在小程序里运行 Python，输出和预期一致即通过
+- 💻 在线写代码自动判分：小程序内置迷你 Python 解释器，输出和预期一致即通过
 - 📊 学习进度保存在本地 Storage，首页显示进度条
 - 📱 原生小程序界面
 
@@ -19,8 +19,8 @@ python-study-miniprogram/
 ├── app.js / app.json / app.wxss   # 小程序入口与全局配置
 ├── project.config.json            # 开发者工具项目配置
 ├── data/lessons.js                # 课程数据（讲义 HTML + 选择题 + 编程题）
-├── utils/pyrun.js                 # Python 运行封装（Skulpt）
-├── vendor/                        # Skulpt 运行库（已针对小程序打补丁）
+├── utils/pyrun.js                 # Python 运行入口（对外统一 runPython）
+├── utils/pyinterp.js              # 迷你 Python 子集解释器（纯 JS，不依赖 eval）
 └── pages/
     ├── index/                     # 首页：课程目录 + 进度
     └── lesson/                    # 课时页：讲义 + 练习 + 判分
@@ -36,7 +36,8 @@ python-study-miniprogram/
 
 ## 说明
 
-- 小程序里没有 `window` 对象，`app.js` 里补了一个 `window` 供 Skulpt 挂载全局对象；`vendor/skulpt.min.js` 也去掉了 `new Function` 的探测逻辑
+- 小程序的逻辑层禁用动态执行代码（没有可用的 `eval`，`Function` 构造器返回 `undefined`），浏览器版的 Skulpt 无法在小程序里运行，因此 `utils/pyinterp.js` 用纯 JS 写了一个迷你 Python 解释器，覆盖课程用到的语法：变量、数字/字符串/布尔/None、算术与比较、`if/elif/else`、`for/while/break/continue`、列表、字典、元组、`def/return`、`print` 以及 `len/range/int/str/sum/min/max/sorted` 等内置函数和常用方法
+- 这是「Python 子集」，不是完整 Python：不支持 `import`、类、生成器、装饰器、`lambda` 等进阶语法
 - 编程题不支持 `input()`，练习都是「print 输出结果」型
 - 网页版和本小程序版共用同一份课程数据（`data/lessons.js` 由网页版 `js/lessons.js` 转换而来）
 
